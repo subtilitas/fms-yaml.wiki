@@ -411,12 +411,14 @@ fixed-size strings — without that, a full Model would be hundreds of kilobytes
 
 ## Quality gates
 
-Every push runs the same six things, and each one answers a different
+Every push runs the same seven things, and each one answers a different
 question. Tests say the machine does what the configuration describes;
 coverage says how much of the code the tests actually reached; the static
 analysers say what is wrong with code no test happened to exercise; the lint
-job reads the scripts that run all of that; and the sanitizers say whether the
-parts that did run were reading memory they own.
+job reads the scripts and the workflows that run all of that; the sanitizers
+say whether the parts that did run touched memory they own and stayed inside
+what the language actually defines; and CodeQL reads the whole program at once,
+looking for what a file-at-a-time analyser cannot see.
 
 | Gate | Tool | Where |
 |---|---|---|
@@ -424,11 +426,11 @@ parts that did run were reading memory they own.
 | Coverage | `gcovr`, reported below | `ci.yml` → `coverage` |
 | Static analysis | `clang-tidy` (`.clang-tidy`), over `src`, `tests` and `examples` | `ci.yml` → `clang-tidy` |
 | Static analysis | `cppcheck` (`.cppcheck-suppressions`) | `ci.yml` → `cppcheck` |
-| Tooling | `ruff` (`ruff.toml`), `shellcheck`, `actionlint` | `ci.yml` → `lint` |
-| Runtime analysis | ASan + UBSan over the test suite | `ci.yml` → `sanitizers` |
+| Tooling | `ruff` (`ruff.toml`) over `tools`, `shellcheck` over the shell, `actionlint` over the workflows | `ci.yml` → `lint` |
+| Runtime analysis | ASan (memory) + UBSan (undefined behaviour) over the test suite | `ci.yml` → `sanitizers` |
 | Configuration | the shipped YAML loaded and linted by the real binary | `ctest` → `car_config_check` |
 | Documentation | the README's diagram regenerated and compared | `ctest` → `car_diagram_check` |
-| Deep static analysis | CodeQL, manual only — code scanning on a private repository needs Advanced Security | `codeql.yml` |
+| Deep static analysis | CodeQL (`security-and-quality`) over a real build | `codeql.yml` |
 
 Both analysers are invoked through `tools/analyze.sh`, so their flags exist in
 one place and a local run is the run that gates the build:
@@ -463,19 +465,19 @@ measured 72.2% branches under GCC 13 and 68.9% under GCC 11, with line coverage
 identical at 82.1%. CI's GCC is the reference.
 
 The badge is an SVG committed to `docs/badges/`, not a call to a badge service.
-This repository is private, so a hosted badge would have meant either handing
-the source coverage to a third party or embedding a read token in a public URL.
-A file in the repository needs neither, and renders for exactly the people who
-can already see the code.
+A file in the repository needs no third-party account, no token and no request
+to anywhere: it is versioned alongside the numbers it describes, so an old
+commit shows the coverage that commit had, and it keeps rendering when a badge
+service changes its URL scheme or disappears.
 
 <!-- coverage:begin -->
 ![coverage](coverage.svg)
 
 | Metric | Covered | Total | Coverage |
 | --- | ---: | ---: | ---: |
-| Lines | 981 | 1194 | 82.2% |
-| Branches | 760 | 1052 | 72.2% |
-| Functions | 166 | 181 | 91.7% |
+| Lines | 1368 | 1605 | 85.2% |
+| Branches | 1023 | 1385 | 73.9% |
+| Functions | 199 | 214 | 93.0% |
 
 <details><summary>Per file</summary>
 
@@ -489,19 +491,22 @@ can already see the code.
 | `src/config/yaml_loader.cpp` | 274/366 | 74.9% |
 | `src/state_machine.cpp` | 49/56 | 87.5% |
 | `src/setup.cpp` | 15/17 | 88.2% |
-| `src/condition.cpp` | 78/88 | 88.6% |
 | `src/model.cpp` | 148/166 | 89.2% |
 | `include/fms/port/memory_port.hpp` | 67/74 | 90.5% |
 | `src/runtime.cpp` | 105/115 | 91.3% |
+| `src/inspect/lint.cpp` | 253/277 | 91.3% |
+| `src/condition.cpp` | 81/88 | 92.0% |
 | `include/fms/types.hpp` | 24/26 | 92.3% |
 | `src/args.cpp` | 100/104 | 96.2% |
+| `src/inspect/diagram.cpp` | 105/108 | 97.2% |
 | `include/fms/args.hpp` | 4/4 | 100.0% |
-| `include/fms/model.hpp` | 7/7 | 100.0% |
+| `include/fms/model.hpp` | 9/9 | 100.0% |
 | `include/fms/runtime.hpp` | 3/3 | 100.0% |
 | `include/fms/setup.hpp` | 5/5 | 100.0% |
 | `include/fms/state_machine.hpp` | 7/7 | 100.0% |
 | `include/fms/status.hpp` | 1/1 | 100.0% |
 | `include/fms/yaml_loader.hpp` | 5/5 | 100.0% |
+| `src/inspect/text.hpp` | 24/24 | 100.0% |
 
 </details>
 
