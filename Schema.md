@@ -22,7 +22,7 @@ This page is what the **loader** enforces. A file can satisfy all of it and
 still describe a machine nobody meant — an unreachable state, an alternative
 behind a fallback, a guard that cannot hold. The linter reports those, over the
 loaded machine rather than the text; see
-[what a valid file can still get wrong](../README.md#what-a-valid-file-can-still-get-wrong).
+[what a valid file can still get wrong](Home#what-a-valid-file-can-still-get-wrong).
 
 ---
 
@@ -215,4 +215,4 @@ translation unit must agree. The build carries whatever is set here to every
 target as a `PUBLIC` compile definition on `fms_core`, and a translation unit
 compiled outside the build with different values fails to link rather than
 disagreeing silently — see
-[the capacity guard](architecture.md#the-capacity-guard).
+[the capacity guard](Architecture#the-capacity-guard).

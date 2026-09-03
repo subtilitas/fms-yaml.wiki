@@ -3,6 +3,8 @@
 - [[Home]]
 - [[Architecture]]
 - [[Schema]]
+- [[Stability]]
+- [[Changelog]]
 
 ---
 
