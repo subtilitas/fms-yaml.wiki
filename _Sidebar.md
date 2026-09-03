@@ -4,6 +4,8 @@
 - [[Architecture]]
 - [[Schema]]
 - [[Stability]]
+- [[Contributing]]
+- [[Security]]
 - [[Changelog]]
 
 ---

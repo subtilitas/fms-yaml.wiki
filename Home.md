@@ -44,7 +44,9 @@ Fetched automatically; `-DFMS_FETCH_DEPS=OFF` uses installed copies.
 What a version number promises — which headers are the public interface, what
 is deliberately not covered, and which toolchains move only with a breaking
 version — is in [Stability](Stability). Changes per release are
-in [Changelog](Changelog).
+in [Changelog](Changelog), how to work on it in
+[Contributing](Contributing), and what counts as a vulnerability in
+[Security](Security).
 
 Targets: `fms_core` (the machine, no transport), `fms_config` (the YAML loader,
 optional), `fms_console` (the `<iostream>` port, optional), `fms_inspect`
