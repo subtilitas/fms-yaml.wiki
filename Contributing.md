@@ -46,6 +46,7 @@ tree rather than by the reporting service.
 | a public header | check the table in [Stability](Stability) still matches |
 | anything user-visible | add a line to [Changelog](Changelog) under Unreleased |
 | the version | only `project()` in `CMakeLists.txt`; `fms/version.hpp` is generated from it |
+| the pinned ETL version in `FetchContent_Declare(etl)` | update `ETL_VERSION` in `tools/install_check.sh` to match, and add the new pin to the `etl-range` matrix in `.github/workflows/ci.yml`; `tools/etl_range_check.sh --check` fails until the matrix lists it |
 
 ## Writing
 
